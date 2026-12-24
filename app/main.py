@@ -10,13 +10,15 @@ def server_status():
 
 # Factory app for production and testing, Developement
 def create_app(config_class = DevelopementConfig):
-    pass
+    app=Flask(__name__)
+    return app
 
-def create_app(config_class= ProductionConfig):
-    pass
+# def create_app(config_class= ProductionConfig):
+#     pass
 
-def create_app(config_class = TestingConfig):
-    pass
+# def create_app(config_class = TestingConfig):
+#     pass
 
 if __name__=="__main__" :
-    app.run(debug=True)
+    app = create_app()
+    app.run(debug=True);
