@@ -7,10 +7,10 @@ import os
 def get_connection():
     try:
         connection = mysql.connector.connect(
-            host= "localhost",
-            user="root",
-            password=os.getenv("DATABSE_PASSWORD"),
-            port=3306
+            host= os.getenv("DB_host"),
+            user=os.getenv("DB_USER"),
+            password=os.getenv("DB_PASSWORD"),
+            port=os.getenv("DB_USER")
         )
 
         if connection.is_connnected():
